@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charles Car Rental</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Landing Screen -->
+<div id="landingScreen" class="screen">
+  <div class="screen-content">
+    <img src="images/logo.png" alt="Charles Car Rental" class="logo">
+    <h1 class="main-title">Charles Car Rental</h1>
+    <p class="tagline">Drive your journey, your way!</p>
+    <div class="landing-buttons">
+      <button onclick="showForm('signup')">Sign Up</button>
+      <button onclick="showForm('login')">Login</button>
+    </div>
+  </div>
+</div>
+
+<!-- Auth Screen -->
+<div id="authScreen" class="screen" style="display:none;">
+  <div class="screen-content">
+    <div id="signupForm" class="auth-form" style="display:none;">
+      <h2>Sign Up</h2>
+      <input type="text" id="authName" placeholder="Full Name">
+      <input type="password" id="authPass" placeholder="Password">
+      <input type="text" id="authContact" placeholder="Contact Number">
+      <input type="number" id="authAge" placeholder="Age">
+      <button id="signupBtn">Sign Up</button>
+    </div>
+    <div id="loginForm" class="auth-form" style="display:none;">
+      <h2>Login</h2>
+      <input type="text" id="loginName" placeholder="Full Name">
+      <input type="password" id="loginPass" placeholder="Password">
+      <button id="loginBtn">Login</button>
+    </div>
+    <button class="backBtn" onclick="backToLanding()">← Back</button>
+  </div>
+</div>
+
+<!-- Message Modal -->
+<div id="messageModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeMessage()">&times;</span>
+    <h2 id="messageTitle">Title</h2>
+    <p id="messageText">Message text here</p>
+    <button onclick="closeMessage()">OK</button>
+  </div>
+</div>
+
+<!-- App Screen -->
+<div id="app" class="screen" style="display:none;">
+  <div class="screen-content">
+    <div class="app-header">
+      <h1 class="main-title">Charles Car Rental</h1>
+      <button class="logoutBtn" onclick="logout()">Logout</button>
+    </div>
+
+    <h2 class="section-title">Your Information</h2>
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="email" id="email" placeholder="Email Address">
+    <input type="text" id="contactNumber" placeholder="Contact Number">
+
+    <h2 class="section-title">Choose Car</h2>
+    <div class="car-grid" id="carGrid"></div>
+  </div>
+</div>
+
+<!-- Booking Modal -->
+<div id="bookingModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2>Complete Booking</h2>
+
+    <!-- Scrollable body -->
+    <div class="modal-body">
+      <p><strong>Car:</strong> <span id="modalCarName"></span></p>
+      <p><strong>Price per day:</strong> ₱<span id="modalCarPrice"></span></p>
+      <input type="text" id="deliveryLocation" placeholder="Pickup Location">
+      <input type="date" id="rentalStart">
+      <input type="date" id="rentalEnd">
+      <select id="driverOption">
+        <option value="selfdrive">Self-drive</option>
+        <option value="withdriver">With Driver (+₱500/day)</option>
+      </select>
+      <label>Payment Method</label>
+      <select id="modalPaymentMethod">
+        <option value="">Select Payment</option>
+        <option value="Credit Card">Credit Card</option>
+        <option value="GCash">GCash</option>
+        <option value="Cash">Cash</option>
+      </select>
+      <div id="creditCardForm" style="display:none;">
+        <h4>Credit Card Details</h4>
+        <input type="text" id="cardNumber" placeholder="Card Number">
+        <input type="text" id="cardName" placeholder="Card Holder Name">
+        <input type="text" id="cardExpiry" placeholder="Expiry MM/YY">
+        <input type="text" id="cardCVV" placeholder="CVV">
+      </div>
+      <div id="gcashForm" style="display:none;">
+        <h4>GCash Payment</h4>
+        <p>Scan QR to pay:</p>
+        <img src="images/gcash.jpg" alt="GCash QR" style="width:150px;">
+      </div>
+      <p id="discountText"></p>
+    </div>
+
+    <!-- Footer: total + confirm -->
+    <div class="modal-footer">
+      <h3>Total: ₱<span id="totalPrice">0</span></h3>
+      <button class="confirm-btn" onclick="confirmModalBooking()">Confirm Booking</button>
+    </div>
+  </div>
+</div>
+
+<!-- Car Specs Modal -->
+<div id="specsModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeSpecs()">&times;</span>
+    <h2 id="specsTitle"></h2>
+    <div id="specsContent"></div>
+  </div>
+</div>
+
+<!-- Receipt -->
+<div id="receiptSection" class="modal">
+  <div class="receipt-card">
+    <h2>Booking Receipt</h2>
+    <p>Booking ID: <span id="receiptID"></span></p>
+    <p>Name: <span id="receiptName"></span></p>
+    <p>Contact: <span id="receiptContact"></span></p>
+    <p>Car: <span id="receiptCar"></span></p>
+    <p>Days: <span id="receiptDays"></span></p>
+    <p>Driver: <span id="receiptDriver"></span></p>
+    <p>Location: <span id="receiptLocation"></span></p>
+    <p>Payment: <span id="receiptPayment"></span></p>
+    <p>Total: ₱<span id="receiptTotal"></span></p>
+    <p>Date: <span id="receiptDate"></span></p>
+    <button onclick="printReceipt()">Print</button>
+    <button onclick="closeReceipt()">Close</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
